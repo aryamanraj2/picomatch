@@ -29,3 +29,5 @@ tmp
 TODO.md
 package-lock.json
 *.code-*
+reports/
+.stryker-tmp/

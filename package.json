@@ -28,6 +28,7 @@
     "test:cover": "nyc npm run mocha"
   },
   "devDependencies": {
+    "@stryker-mutator/core": "^8.7.1",
     "eslint": "^8.57.0",
     "fill-range": "^7.0.1",
     "gulp-format-md": "^2.0.0",

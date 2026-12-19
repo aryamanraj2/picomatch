@@ -1,0 +1,1 @@
+{"testRunner":"command","commandRunner":{"command":"npx mocha --reporter dot"},"mutate":["lib/scan.js"],"reporters":["clear-text","json"],"coverageAnalysis":"off","concurrency":4,"tempDirName":".stryker-tmp"}
