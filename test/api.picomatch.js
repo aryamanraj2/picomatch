@@ -17,6 +17,14 @@ describe('picomatch', () => {
     });
   });
 
+  describe('parsed state', () => {
+    it('should accept a parsed state as a pattern', () => {
+      const state = picomatch.parse('a/*.js');
+      assert(picomatch(state)('a/file.js'));
+      assert(!picomatch(state)('b/file.js'));
+    });
+  });
+
   describe('multiple patterns', () => {
     it('should return true when any of the patterns match', () => {
       assert(isMatch('.', ['.', 'foo']));
