@@ -5,6 +5,20 @@ const match = require('./support/match');
 const { isMatch } = require('..');
 
 describe('options.ignore', () => {
+  it('should call onIgnore with the match result for ignored patterns', () => {
+    let ignored;
+    const matcher = require('..')('*.js', {
+      ignore: ['ignored.js'],
+      onIgnore(result) {
+        ignored = result;
+      }
+    });
+
+    assert.strictEqual(matcher('ignored.js'), false);
+    assert.strictEqual(ignored.input, 'ignored.js');
+    assert.strictEqual(ignored.isMatch, false);
+  });
+
   it('should not match ignored patterns', () => {
     assert(isMatch('a+b/src/glimini.js', 'a+b/src/*.js', { ignore: ['**/f*'] }));
     assert(!isMatch('a+b/src/glimini.js', 'a+b/src/*.js', { ignore: ['**/g*'] }));
