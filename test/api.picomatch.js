@@ -315,6 +315,14 @@ describe('picomatch', () => {
   });
 
   describe('.parse', () => {
+    it('should parse each pattern in an array', () => {
+      const results = picomatch.parse(['a*.txt', '{a,b}*']);
+
+      assert.strictEqual(results.length, 2);
+      assert.deepStrictEqual(results.map(result => result.input), ['a*.txt', '{a,b}*']);
+      assert(results.every(result => Array.isArray(result.tokens)));
+    });
+
     describe('tokens', () => {
       it('should return result for pattern that matched by fastpath', () => {
         const { tokens } = picomatch.parse('a*.txt');
