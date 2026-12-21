@@ -2,10 +2,15 @@
 
 const assert = require('assert');
 const match = require('./support/match');
-const { isMatch } = require('..');
+const picomatch = require('..');
+const { isMatch } = picomatch;
 
 describe('options', () => {
   describe('options.matchBase', () => {
+    it('should match a basename without options', () => {
+      assert.strictEqual(picomatch.matchBase('a/b/file.js', '*.js'), true);
+    });
+
     it('should match the basename of file paths when `options.matchBase` is true', () => {
       assert.deepStrictEqual(match(['a/b/c/d.md'], '*.md', { windows: true }), [], 'should not match multiple levels');
       assert.deepStrictEqual(match(['a/b/c/foo.md'], '*.md', { windows: true }), [], 'should not match multiple levels');
