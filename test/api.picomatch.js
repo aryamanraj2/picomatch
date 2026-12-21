@@ -315,6 +315,13 @@ describe('picomatch', () => {
   });
 
   describe('.parse', () => {
+    it('should parse an array of patterns', () => {
+      const actual = picomatch.parse(['a*.txt', '{b,c}']);
+      assert.strictEqual(actual.length, 2);
+      assertTokens(actual[0].tokens, [['bos', ''], ['text', 'a'], ['star', '*'], ['text', '.txt']]);
+      assertTokens(actual[1].tokens, [['bos', ''], ['brace', '{'], ['text', 'b'], ['comma', ','], ['text', 'c'], ['brace', '}']]);
+    });
+
     describe('tokens', () => {
       it('should return result for pattern that matched by fastpath', () => {
         const { tokens } = picomatch.parse('a*.txt');
