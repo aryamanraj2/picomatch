@@ -1,6 +1,7 @@
 'use strict';
 
 const assert = require('assert');
+const picomatch = require('..');
 const scan = require('../lib/scan');
 const base = (...args) => scan(...args).base;
 const both = (...args) => {
@@ -27,6 +28,9 @@ function assertParts(pattern, parts) {
 
 describe('picomatch', () => {
   describe('.scan', () => {
+    it('should expose the scan function', () => {
+      assert.deepStrictEqual(picomatch.scan('foo/*.js'), scan('foo/*.js'));
+    });
     it('should get the "base" and "glob" from a pattern', () => {
       assert.deepStrictEqual(both('foo/bar'), ['foo/bar', '']);
       assert.deepStrictEqual(both('foo/@bar'), ['foo/@bar', '']);
