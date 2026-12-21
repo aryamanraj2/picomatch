@@ -25,6 +25,14 @@ const options = () => {
 };
 
 describe('options.onMatch', () => {
+  it('should call the callback when a pattern matches', () => {
+    let matches = 0;
+    const isMatch = picomatch('*.js', { onMatch: () => matches++ });
+
+    assert.strictEqual(isMatch('file.js'), true);
+    assert.strictEqual(matches, 1);
+  });
+
   it('should call options.onMatch on each matching string', () => {
     const fixtures = ['a', './a', 'b', 'a/a', './a/b', 'a/c', './a/x', './a/a/a', 'a/a/b', './a/a/a/a', './a/a/a/a/a', 'x/y', './z/z'];
 
