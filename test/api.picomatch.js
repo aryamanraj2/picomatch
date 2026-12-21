@@ -10,6 +10,12 @@ const assertTokens = (actual, expected) => {
 };
 
 describe('picomatch', () => {
+  describe('compileRe', () => {
+    it('should return the parser output when returnOutput is true', () => {
+      const state = picomatch.parse('*.js');
+      assert.strictEqual(picomatch.compileRe(state, undefined, true), state.output);
+    });
+  });
   describe('validation', () => {
     it('should throw an error when invalid arguments are given', () => {
       assert.throws(() => isMatch('foo', ''), /Expected pattern to be a non-empty string/);
