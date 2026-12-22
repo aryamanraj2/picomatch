@@ -11,6 +11,13 @@ const assertTokens = (actual, expected) => {
 
 describe('picomatch', () => {
   describe('validation', () => {
+    it('should reject non-string input in picomatch.test', () => {
+      assert.throws(() => picomatch.test(null, /.*/), {
+        name: 'TypeError',
+        message: 'Expected input to be a string'
+      });
+    });
+
     it('should throw an error when invalid arguments are given', () => {
       assert.throws(() => isMatch('foo', ''), /Expected pattern to be a non-empty string/);
       assert.throws(() => isMatch('foo', null), /Expected pattern to be a non-empty string/);
