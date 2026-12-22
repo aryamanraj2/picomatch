@@ -34,6 +34,12 @@ describe('options.maxExtglobRecursion', () => {
     assert(isMatch('abc', '+(*)c'));
   });
 
+  it('should keep nested extglob alternation inside its enclosing branch', () => {
+    assert.strictEqual(makeRe('+(a|*(b|c)|d)').source, '^(?:\\+\\(a\\|\\*\\(b\\|c\\)\\|d\\))$');
+    assert(isMatch('+(a|*(b|c)|d)', '+(a|*(b|c)|d)'));
+    assert(!isMatch('e', '+(a|*(b|c)|d)'));
+  });
+
   it('should allow limited nested repeated extglobs when configured', () => {
     assert.strictEqual(
       makeRe('+(+(a))', { maxExtglobRecursion: 1 }).source,
@@ -94,9 +100,6 @@ describe('options.maxExtglobRecursion', () => {
   });
 
   it('should rewrite multi-branch star-only repeated extglobs without dropping branches', () => {
-    // Regression: the risky-extglob rewrite previously emitted only the first
-    // branch, so `+(*(a)|*(b))` collapsed to `a*` and silently stopped matching
-    // any string containing `b`. The safe rewrite must preserve every branch.
     assert.strictEqual(
       makeRe('+(*(a)|*(b))').source,
       '^(?:(?=.)[ab]*)$'
