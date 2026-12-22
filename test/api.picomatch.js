@@ -10,6 +10,12 @@ const assertTokens = (actual, expected) => {
 };
 
 describe('picomatch', () => {
+  describe('matchBase', () => {
+    it('should use the windows option when extracting the basename', () => {
+      assert(picomatch.matchBase('folder\\\\file.js', '*.js', { windows: true }));
+    });
+  });
+
   describe('validation', () => {
     it('should throw an error when invalid arguments are given', () => {
       assert.throws(() => isMatch('foo', ''), /Expected pattern to be a non-empty string/);
