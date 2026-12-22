@@ -11,6 +11,10 @@ const assertTokens = (actual, expected) => {
 
 describe('picomatch', () => {
   describe('validation', () => {
+    it('should return the empty-input result from test', () => {
+      assert.deepStrictEqual(picomatch.test('', /./), { isMatch: false, output: '' });
+    });
+
     it('should throw an error when invalid arguments are given', () => {
       assert.throws(() => isMatch('foo', ''), /Expected pattern to be a non-empty string/);
       assert.throws(() => isMatch('foo', null), /Expected pattern to be a non-empty string/);
