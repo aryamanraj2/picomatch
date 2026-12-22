@@ -365,6 +365,11 @@ describe('picomatch', () => {
   });
 
   describe('state', () => {
+    it('should only expose state when requested', () => {
+      assert.strictEqual(picomatch('*.js').state, undefined);
+      assert(picomatch('*.js', {}, true).state);
+    });
+
     describe('negatedExtglob', () => {
       it('should return true', () => {
         assert(picomatch('!(abc)', {}, true).state.negatedExtglob);
