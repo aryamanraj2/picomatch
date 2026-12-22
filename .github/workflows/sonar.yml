@@ -1,0 +1,38 @@
+# SonarQube Cloud scan. Gate 6 of Mutant Night waits for this scan's quality gate
+# on every PR; it runs here because Automatic Analysis is switched off.
+name: SonarQube Cloud
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sonar-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: >
+            -Dsonar.organization=aryamanraj2
+            -Dsonar.projectKey=aryamanraj2_picomatch
+            -Dsonar.sources=lib,index.js,posix.js
+            -Dsonar.tests=test
+            -Dsonar.sourceEncoding=UTF-8
