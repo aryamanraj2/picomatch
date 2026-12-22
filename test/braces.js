@@ -47,6 +47,10 @@ describe('braces', () => {
     assert(isMatch('a/c', 'a/{a..c}'));
   });
 
+  it('should normalize descending character ranges', () => {
+    assert(isMatch('m', '{z..a}'));
+  });
+
   it('should support Kleene stars', () => {
     assert(isMatch('ab', '{ab,c}*'));
     assert(isMatch('abab', '{ab,c}*'));
