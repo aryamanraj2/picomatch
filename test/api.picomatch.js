@@ -15,6 +15,12 @@ describe('picomatch', () => {
       assert.throws(() => isMatch('foo', ''), /Expected pattern to be a non-empty string/);
       assert.throws(() => isMatch('foo', null), /Expected pattern to be a non-empty string/);
     });
+
+    it('should accept parser state objects as patterns', () => {
+      const state = picomatch.parse('*.js');
+      assert.strictEqual(picomatch(state)('index.js'), true);
+      assert.strictEqual(picomatch(state)('index.txt'), false);
+    });
   });
 
   describe('multiple patterns', () => {
