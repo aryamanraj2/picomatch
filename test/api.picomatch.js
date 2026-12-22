@@ -314,6 +314,12 @@ describe('picomatch', () => {
     });
   });
 
+  describe('.test', () => {
+    it('should not match empty input', () => {
+      assert.deepStrictEqual(picomatch.test('', /^$/), { isMatch: false, output: '' });
+    });
+  });
+
   describe('.parse', () => {
     describe('tokens', () => {
       it('should return result for pattern that matched by fastpath', () => {
