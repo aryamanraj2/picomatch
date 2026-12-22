@@ -10,6 +10,14 @@ const assertTokens = (actual, expected) => {
 };
 
 describe('picomatch', () => {
+  describe('compileRe', () => {
+    it('should honor the contains option', () => {
+      const state = picomatch.parse('foo');
+      const regex = picomatch.compileRe(state, { contains: true });
+      assert(regex.test('barfooqux'));
+    });
+  });
+
   describe('validation', () => {
     it('should throw an error when invalid arguments are given', () => {
       assert.throws(() => isMatch('foo', ''), /Expected pattern to be a non-empty string/);
